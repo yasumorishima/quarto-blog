@@ -1,237 +1,126 @@
 ---
-title: "Does Exit Velocity Come from the Front Foot? Exploring Driveline Motion Capture Data"
+title: "What Do Hitters with High Exit Velocity Do Differently? Motion Capture Data from 98 Hitters"
 published: true
-description: "I analyzed 40 hitters using Driveline OpenBiomechanics C3D data and found that front leg mechanics — not bat speed — may be the key differentiator in exit velocity. An exploratory analysis (n=40)."
+description: "Bat speed explains 70% of the differences in exit velocity between hitters. Once bat speed is known, I could not confirm that body movements improve the prediction. A corrected re-analysis."
 tags: python, baseball, datascience, biomechanics
 canonical_url: https://zenn.dev/shogaku/articles/baseball-cv-hitting-frontleg
 cover_image:
 ---
 
-> **License**: Motion capture data from [Driveline OpenBiomechanics Project](https://www.openbiomechanics.org/) under **CC BY-NC-SA 4.0** (non-commercial, share-alike).
+> **Correction (December 2026)**: This article was rewritten. The first version (March 2026) said that bat speed explains almost nothing and that the front leg does. That was wrong and is withdrawn: the "bat speed" I used was wrist speed. The reasons are at the end.
+
+> **License**: Motion capture data from the [Driveline OpenBiomechanics Project](https://www.openbiomechanics.org/) under **CC BY-NC-SA 4.0** (non-commercial, share-alike).
 > **Citation**: Wasserberger KW, Brady AC, Besky DM, Jones BR, Boddy KJ. *The OpenBiomechanics Project: The open source initiative for anonymized, elite-level athletic motion capture data.* (2022).
-> Derivative works (graphs, GIFs) in this article follow the same license. Commercial use by professional sports organization employees is restricted.
+> License: https://creativecommons.org/licenses/by-nc-sa/4.0/
+> The graphs and GIFs in this article follow the same license. Employees, contractors, associates and significant shareholders of professional sports organizations or financial analysis firms may not use this data for any purpose. See the [data license](https://github.com/drivelineresearch/openbiomechanics/blob/main/LICENSE-DATA.md).
 
-> **Note**: This is an exploratory analysis with n=40. I use "suggests" and "trend" rather than definitive claims.
+## The short version
 
-## The Question
-
-Two hitters. Almost the same bat speed. But one hits the ball 20 mph harder. Why?
-
-I tried to answer this using 40 hitters' worth of professional-grade motion capture data from [Driveline OpenBiomechanics Project](https://www.openbiomechanics.org/).
-
-The short answer: **bat speed alone explained almost nothing. Front leg mechanics did.**
+1. **Bat speed explains about 70% of the differences in exit velocity.** Hitters whose bat is 1 mph faster hit the ball 1.2 mph harder on average.
+2. **Once bat speed is known, I could not confirm that body movements improve the prediction.**
+3. **I could not narrow down which movement matters.** The movements as a group are related to exit velocity, but some of them go together, and with 96 hitters I could not confirm the part of each one.
+4. **I could not confirm a relation between stride length and exit velocity.**
 
 → **GitHub**: https://github.com/yasumorishima/baseball-cv
 
 ---
 
-## Key Terms (for first-time readers)
+## Key terms
 
 | Term | Meaning |
 |---|---|
-| **Motion capture** | Technology that records body movement as 3D coordinate data. Used in sports analysis |
-| **C3D file** | A motion capture data format storing full-body marker positions as 3D coordinates |
-| **Lead leg** | The front foot of a batter (left foot for right-handed hitters). Critical for transferring power from the core to the bat |
-| **Exit velocity** | The speed of a batted ball off the bat. Used as a proxy for hitting power |
-| **Bat speed** | The velocity of the bat head during the swing (mph). Different from exit velocity |
+| **Motion capture** | Cameras record markers on the body and turn them into 3D coordinates |
+| **Exit velocity** | Speed of the ball right after it leaves the bat |
+| **Bat speed** | Speed of the bat at contact (measured, mph) |
+| **Lead-leg force** | Largest ground force under the front foot, in multiples of body weight |
+| **R²** | How much of the difference between people is explained: 1 = all of it, 0 = none |
+| **1 SD** | Standard deviation: the typical spread of a measurement |
 
 ---
 
-## The Data
+## Data and method
 
-**Driveline OpenBiomechanics Project (OBP)**
+- 677 swings from 98 hitters, measured once each at one facility (74 of the 98 are college players)
+- After leaving out people with missing measurements: 97 hitters for bat speed, 96 for body movements
+- Bat speed, joint movements and ground forces are the measurements that come with the dataset, or are computed from them
+- I averaged each hitter's swings, so one hitter is one data point
+- The questions and decision rules were [fixed in a document](https://github.com/yasumorishima/baseball-cv/blob/master/body_efficiency/SPEED_MODEL_PLAN.md) before I looked at how the new movement measurements relate to exit velocity (I already knew the results of my earlier, smaller analysis and the relation between bat speed and exit velocity)
 
-- 40 hitters, C3D motion capture format
-- 45 body markers (shoulder, elbow, wrist, hip, knee, heel, etc.)
-- 360 Hz sampling rate
-- Exit velocity range: ~70–110 mph
-
-C3D is a binary format for storing 3D motion capture data. I used [ezc3d](https://github.com/pyomeca/ezc3d) to parse it in Python.
-
-This is the **hitting counterpart** of my [pitching analysis](https://dev.to/shogaku/why-two-pitchers-with-the-same-arm-speed-differ-by-10-mph-a-motion-capture-analysis-4mf3) — same dataset, same method, applied to batters.
+When you test many things, some look related by chance. I used the Holm correction, which makes the test stricter as the number of tests grows. "Confirmed" means p < 0.05 after this correction. The intervals below are not corrected, so one that just excludes 0 can still be "not confirmed". Whenever I compare two models, both use exactly the same people.
 
 ---
 
-## Bat Speed Barely Predicts Exit Velocity
+## Bat speed explains about 70% of exit velocity
 
-The first surprise: wrist speed (a proxy for bat speed) explained only **9.7%** of exit velocity variance in this dataset.
+![Scatter plots of arm speed against pitch speed, and bat speed against exit velocity](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/published/speed_vs_ball_en.png)
+*Hitters are on the right. One dot is one person's average. The band is labeled "about two thirds"; here it holds 76 of 97 hitters. The left side is covered in the [pitching article](https://dev.to/yasumorishima/why-two-pitchers-with-the-same-arm-speed-differ-by-10-mph-a-motion-capture-analysis-ljk).*
 
-```
-bat speed only         → R² = 0.097
-+ height/weight        → R² = 0.183
-+ stride length        → R² = 0.494  ← jump of +0.311
-```
+Bat speed alone explains 70% of the differences in exit velocity. The bat hits the ball directly, so this is close to obvious.
 
-Adding **stride length** (how far the hitter steps forward) nearly tripled the model's explanatory power.
-
-This doesn't mean bat speed doesn't matter — it clearly does — but **among hitters with similar bat speed, body mechanics appear to matter more**.
+For 76 of the 97 hitters, the exit velocity predicted from bat speed was within 3.7 mph of the real one.
 
 ---
 
-## Defining a "Body Efficiency Score"
+## Adding body movements: no confirmed improvement
 
-Same approach as my pitching analysis: calculate the residual after controlling for bat speed and body size.
+I compared how well each model predicts hitters it has not seen (cross-validated R²).
 
-```python
-lm = LinearRegression().fit(
-    df[['peak_wrist_linear_speed', 'height_in', 'weight_lb']],
-    df['exit_velocity_mph']
-)
-df['body_efficiency'] = df['exit_velocity_mph'] - lm.predict(...)
-```
-
-Positive = hits harder than expected given bat speed (efficient body use)
-Negative = bat speed is there but exit velocity isn't (arm-dependent)
-
-I split the 40 hitters into quintiles (Q1 = least efficient, Q5 = most efficient).
-
----
-
-## Q1 vs Q5: Slower Bat Speed, 20 mph More Exit Velocity
-
-| | Q1 (inefficient) | Q5 (efficient) |
+| | Without body movements | With body movements |
 |---|---|---|
-| Bat speed (wrist) | **9.42 m/s** | 9.04 m/s |
-| **Exit velocity** | 79.8 mph | **98.4 mph** |
-| **Difference** | — | **+18.6 mph** |
+| Bat speed + body size | 0.68 | 0.67 (no better) |
+| Body size only | 0.15 | **0.23** (better) |
 
-Q5 hitters have *lower* bat speed but hit the ball nearly 20 mph harder. Something in their body mechanics is doing the work.
+Body movements are not unrelated to exit velocity: without bat speed in the model, they improve the prediction. But once bat speed is known, I could not confirm that they add anything new.
 
----
-
-## Overview Charts
-
-![Hitting efficiency overview](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/efficient_hitting_story.png)
-
-![Q1 vs Q5 comparison](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/body_efficiency_hitting_breakdown.png)
+With each hitter's best swing instead of the average, there was a very small improvement (0.72 → 0.73). I give priority to the average, because that was the analysis I had planned.
 
 ---
 
-## The Front Leg Wall
+## Which movement matters? I could not narrow it down
 
-### Correlation with exit velocity (n=27 after dropping NA)
+![Size and certainty of the relation between each movement and ball speed](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/published/speed_effects_en.png)
+*Hitters are on the right. Open dots mean the relation was not confirmed. For hitters, all of them are open.*
 
-| Feature | r | Significance |
+With body size and the other movements held equal, not a single movement could be confirmed.
+
+The next table holds only body size equal and looks at one movement at a time. I added this analysis after seeing the first results. It shows the difference in exit velocity (mph) for a hitter who is 1 SD higher, with 95% confidence intervals. The numbers differ from the figure because different things are held equal.
+
+| Movement (1 SD) | Difference in exit velocity | Relation |
 |---|---|---|
-| Stride length | **+0.548** | p<0.01 |
-| Hip-ankle gap (how far hip drifts past ankle) | **−0.459** | p<0.05 |
+| Torso rotation speed (72 °/s) | +2.2 [0.7, 3.6] | confirmed |
+| Pelvis rotation speed (69 °/s) | +1.7 [0.4, 3.3] | confirmed |
+| Forward speed of the body (0.17 m/s) | +1.6 [0.6, 2.6] | confirmed |
+| Lead-leg force (0.41 body weights) | +1.6 [0.5, 3.0] | confirmed |
+| Hip-shoulder separation (6.9°) | +0.7 [−0.5, 2.0] | not confirmed |
+| Stride length (4.3% of height) | +0.5 [−0.6, 1.7] | not confirmed |
 
-The two strongest predictors: **stride long, hip doesn't drift forward**.
-
-### The physical mechanism (hypothesis)
-
-```
-Stride creates forward momentum (linear energy)
-        ↓
-Front foot plants — ankle becomes a fixed pivot
-        ↓
-Hip stops moving forward (hip-ankle gap stabilizes)
-        ↓
-Linear → rotational energy conversion
-        ↓
-Bat accelerates → higher exit velocity
-```
-
-This is the "lead leg block" (LLB) concept in baseball coaching — when the front foot plants, it creates a wall that converts forward momentum into rotation.
-
-### Visualizing the wall
-
-![Wall GIF](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/llb_wall_hitting.gif)
-
-Top: 3D skeleton animation (red = lead leg)
-Bottom: hip-to-ankle gap over time in the forward direction
-
-**Q5 (blue)**: after foot strike, the gap stabilizes — the wall is working
-**Q1 (orange)**: after foot strike, the hip keeps drifting forward — no wall
+Hitters who rotate their torso or pelvis faster tend to hit the ball harder. But people with a fast torso also tend to have a fast pelvis, and the number of hitters is limited, so I cannot say that one particular movement is the reason.
 
 ---
 
-## When the Knee Stops
+## Limits
 
-Digging deeper, the most striking difference is **when the front knee stops moving forward after foot strike**.
-
-### Front knee forward velocity (foot strike = 0 ms)
-
-| Time | Q1 | Q5 |
-|---|---|---|
-| 0 ms (foot strike) | +0.628 m/s | +0.584 m/s |
-| 25 ms | +0.349 m/s | +0.389 m/s |
-| **50 ms** | **+0.203 m/s** | **−0.019 m/s (stopped!)** |
-| 100 ms | −0.212 m/s | −0.623 m/s |
-| 150 ms | −0.358 m/s | −0.807 m/s |
-
-Q5's knee **stops completely at 50 ms** and then rapidly extends. Q1's knee keeps moving forward.
-
-### Brace quality
-
-![Brace quality chart](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/llb_brace_hitting.png)
-
-| Metric | Q1 | Q5 | Difference |
-|---|---|---|---|
-| Time to peak extension | 0.185 s | **0.107 s** | **78 ms faster** |
-| Peak extension velocity | 355 deg/s | **468 deg/s** | **+32%** |
-| Knee forward decel | 0.425 m/s² | **0.602 m/s²** | +42% |
-
-Q5 hitters "stop fast and extend fast" — the knee locks into a stable axis quickly, and then the hip can rotate around it efficiently.
-
-### Knee angle animation
-
-![Knee detail GIF](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/llb_knee_detail_hitting.gif)
-
-Solid line = knee angle, dashed = extension velocity, dot = current frame.
-
----
-
-## Skeleton GIF: Same Bat Speed, 20 mph Gap
-
-![Q1 vs Q5 skeleton](https://raw.githubusercontent.com/yasumorishima/baseball-cv/master/data/output/efficient_hitter_comparison.gif)
-
-**Left (Q1)**: bat speed 9.42 m/s → exit velocity **74.6 mph** (stride 0.72 m)
-**Right (Q5)**: bat speed 7.80 m/s → exit velocity **97.2 mph** (stride 0.99 m)
-
-Red = lead leg. The Q5 hitter takes a longer stride and the front leg brakes sharply after landing.
-
----
-
-## Full Mechanism Summary
-
-```
-Long stride → forward momentum (stride r=+0.548)
-        ↓
-Knee stops at ~50 ms post foot strike
-        ↓
-Hip doesn't drift forward (hip-ankle offset r=−0.459)
-        ↓
-Linear → rotational energy conversion (pivot)
-        ↓
-Rapid knee extension (468 vs 355 deg/s, +32%)
-        ↓
-Bat accelerates → +18.6 mph exit velocity
-```
-
----
-
-## Limitations
-
-- **n=40** is small. One facility (Driveline), one population (amateur to minor league)
-- Correlation ≠ causation. "Better front leg = more exit velocity" is not established
-- Wrist speed ≠ true bat head speed
-- Representativeness to MLB/NPB is unknown
-
-This is exploratory. The patterns are interesting but shouldn't be over-interpreted.
-
----
+- One facility, one session per person, mostly college players. It may not apply to MLB or NPB hitters.
+- "Related" does not mean that changing the movement makes the ball come off harder.
+- "Not confirmed" does not prove that there is no relation, and it does not show that the front leg is unimportant. Some things were not examined here, such as when the front knee stops after landing.
 
 ## Summary
 
-- Bat speed (wrist speed) alone explains only ~10% of exit velocity variance in this dataset
-- Adding stride length jumps explanatory power to ~50%
-- Q5 hitters' front knee stops within 50 ms of foot strike; Q1's keeps drifting forward
-- "Lead leg block" — stride creates momentum, rapid knee extension converts it to rotation — may be a key differentiator
+- Bat speed explains about 70% of the differences in exit velocity
+- Once bat speed is known, I could not confirm that body movements improve the prediction
+- This data could not narrow down which movement matters
+- A relation with stride length was not confirmed
 
-The data suggests there's a consistent front-leg pattern among efficient hitters. Whether training to replicate it actually improves exit velocity is a different question.
+## What was wrong in the first version
 
-→ **GitHub**: https://github.com/yasumorishima/baseball-cv
+The first version used 40 hitters and claimed that bat speed barely predicts exit velocity. There were three main errors:
 
-**Data**: [Driveline OpenBiomechanics Project](https://www.openbiomechanics.org/) (CC BY-NC-SA 4.0, non-commercial)
-**ezc3d**: [pyomeca/ezc3d](https://github.com/pyomeca/ezc3d) (MIT License)
+- **"Bat speed" was wrist speed.** For the 38 hitters I could match, the measured bat speed explains 63% of exit velocity; wrist speed explains 10%.
+- **The steps compared different people.** Adding stride length dropped the sample from 40 hitters to 27, so the jump in R² came mostly from the change of people.
+- **The groups guaranteed the gap.** I sorted hitters by how much harder they hit than predicted, and then compared the top and bottom fifths.
+
+With 98 hitters and measured bat speed, the conclusion is the opposite.
+
+→ **Code and all numbers**: https://github.com/yasumorishima/baseball-cv
+
+**Data**: [Driveline OpenBiomechanics Project](https://www.openbiomechanics.org/) (CC BY-NC-SA 4.0, non-commercial, not for professional sports organizations)
