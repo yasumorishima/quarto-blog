@@ -19,6 +19,8 @@ I built this method and compared it with OCR and with AI (four Claude models fro
 
 Everything I built and every result is public: [document-extraction-lab](https://github.com/yasumorishima/document-extraction-lab) (`topics/glyph-table/`).
 
+**Update, 2026-12-26**: I extended this to seven public statistics reports; the results are in a new section before the Summary. All numbers before that section are as measured in November.
+
 ## Build the table from the first month only; after that, just look shapes up
 
 ![How the glyph table is built and used](https://raw.githubusercontent.com/yasumorishima/quarto-blog/main/devto/images/glyph-table-fig-flow-en.png)
@@ -102,6 +104,31 @@ When a page is rotated, the glyph orientations no longer match the table. When I
 So before reading, the method measures the page's tilt and orientation and straightens it. In addition, pages where more than 30% of characters are "?", and pages tilted by more than 10°, are not read at all and go to a person as a whole.
 
 I tested this **after deciding and publishing "what counts as a pass" before running anything**, so the criteria could not be changed afterwards to suit the results. Rounds 1 and 2 partly failed; round 3 finally passed everything. On the Population Estimates, all 66 tilted or rotated pages had their orientation and tilt corrected. The records of the failed rounds are kept as they are.
+
+## Update: 0 silent errors on seven public statistics reports, after many mistakes on the way
+
+![404 unread pages: 0 silent errors, 2.4% left unread](https://raw.githubusercontent.com/yasumorishima/document-extraction-lab/main/topics/glyph-table/images/readme/fig-status-en.png)
+
+After publishing this post I moved on to reports other than the Population Estimates: the monthly labour survey, the labour force survey, machinery orders, overnight travel statistics and others.
+
+It did not work at first. The method read parts of ruled lines and charts as characters such as "・" and "－". Once a round chart marker got into the table as the character る, which caused more than 800 errors in one go. None of this had come up in the Population Estimates.
+
+So I traced the cause of each mistake, fixed the rule, and checked every fix on pages the method had not read before. As before, I set the pass criteria before reading. The rounds that failed are kept on record.
+
+In the two latest evaluations, 404 pages not read before (about 660,000 characters) had 0 silent errors. 2.4% of the characters were left unread. This varies by report, from 0.9% to 15.6%.
+
+What reduced the unread characters most was nothing clever: **add an issue of the same report to the table**. On 164 pages I had already read, adding one issue cut the unread characters by 44%.
+
+These numbers come with conditions:
+
+- The table was made from the text the PDFs already contain. These are **results with a correct table**. I have not measured these 404 pages with a table drafted by AI and checked by a person
+- Letting AI build the table with no human check is not safe yet. Of 6 attempts, only 1 met the safety criterion
+- As with the Population Estimates, I turned normal PDFs into shapes myself. PDFs that were shapes to begin with may give more "?"
+- The pages were not picked at random; some were chosen because their tables are full of minus signs. Without those, 2.7% is left unread
+
+Results by report and the records of the failed rounds are in the [README](https://github.com/yasumorishima/document-extraction-lab/tree/main/topics/glyph-table) (in Japanese).
+
+Sources for this update, processed by me: Monthly Labour Survey (Ministry of Health, Labour and Welfare), Labour Force Survey and Population Estimates (Statistics Bureau of Japan), Machinery Orders (Cabinet Office), Overnight Travel Statistics Survey and the survey of visitor spending (Japan Tourism Agency), quarterly Financial Statements Statistics of Corporations by Industry (Ministry of Finance).
 
 ## Summary
 
