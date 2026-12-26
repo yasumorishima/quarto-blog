@@ -117,6 +117,8 @@ So I traced the cause of each mistake, fixed the rule, and checked every fix on 
 
 In the two latest evaluations, 404 pages not read before (about 660,000 characters) had 0 silent errors. 2.4% of the characters were left unread. This varies by report, from 0.9% to 15.6%.
 
+(Update) Reading other reports later turned up 1,859 misread places, such as the comma inside a number or a chart marker read as another character. I fixed the causes, and on 118 unread pages of the same kinds of reports these errors went from 1,437 to 0. This does not mean every other report will have 0.
+
 What reduced the unread characters most was nothing clever: **add an issue of the same report to the table**. On 164 pages I had already read, adding one issue cut the unread characters by 44%.
 
 These numbers come with conditions:
