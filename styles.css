@@ -4,7 +4,7 @@
 .navbar .nav-link.active { color: #0b5aa6 !important; font-weight: 700; }
 
 /* The list of posts, and About. */
-.home main.content { max-width: 900px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #17202b; }
+.home main.content { max-width: 900px; margin: 1.5rem auto 0; font-size: 1.1rem; line-height: 1.6; color: #17202b; }
 .home #title-block-header { margin-bottom: .6rem; }
 .home h1.title { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 700; line-height: 1.25; }
 .home main a { color: #0b5aa6; }
