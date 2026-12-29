@@ -4,7 +4,12 @@ description: "Comprehensive pitch-by-pitch and batted ball data for 34 Japanese 
 author: "Yasunori Morishima"
 date: "2026-02-08"
 categories: [baseball, mlb, kaggle, dataset, statcast, japan]
-image: "https://storage.googleapis.com/kaggle-datasets-images/6250855/10255828/d60e0bb8c2d60d4f93ca35c27f8d2e0f/dataset-cover.png?t=2026-02-08-14-06-46"
+# For the list on the front page.
+short-title: "Japanese MLB Players Statcast (2015–2025)"
+summary: "Every pitch thrown by 25 pitchers and the batted balls of 10 hitters."
+figure: "34"
+figure-unit: "players"
+kind: "Dataset"
 ---
 
 ## Introduction

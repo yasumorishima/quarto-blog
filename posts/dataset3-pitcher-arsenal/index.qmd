@@ -4,7 +4,12 @@ description: "Comprehensive pitch arsenal metrics tracking the evolution of MLB 
 author: "Yasunori Morishima"
 date: "2026-02-09"
 categories: [baseball, mlb, kaggle, dataset, pitching, arsenal]
-image: "https://storage.googleapis.com/kaggle-datasets-images/6275933/10286009/d8dcdcfac01e8b7bfc39869e79eb2f48/dataset-cover.png?t=2026-02-09-11-56-20"
+# For the list on the front page.
+short-title: "MLB Pitcher Arsenal Evolution (2020–2025)"
+summary: "Pitch mix, speed, spin and movement by season, for pitchers with 100 or more pitches."
+figure: "4,253"
+figure-unit: "pitcher seasons"
+kind: "Dataset"
 ---
 
 ## Introduction

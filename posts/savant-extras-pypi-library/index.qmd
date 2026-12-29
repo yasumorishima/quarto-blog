@@ -4,6 +4,12 @@ description: "pybaseball only supports full-season leaderboards. savant-extras a
 author: "Yasunori Morishima"
 date: "2026-02-11"
 categories: [python, baseball, opensource, pypi]
+# For the list on the front page.
+short-title: "savant-extras: bat tracking for any date range"
+summary: "A Python library for Baseball Savant’s bat tracking leaderboard by month, half season, or any days you pick."
+figure: "Python"
+figure-unit: "library"
+kind: "Open source"
 ---
 
 ## The Problem
