@@ -200,35 +200,21 @@
     "href": "about.html",
     "title": "About",
     "section": "",
-    "text": "Baseball data analyst and Kaggle contributor. I create high-quality MLB datasets and write analysis articles using Python and Statcast data."
+    "text": "Baseball data analyst and Kaggle contributor. I create MLB datasets and write analysis articles using Python and Statcast data."
   },
   {
-    "objectID": "about.html#about-me",
-    "href": "about.html#about-me",
+    "objectID": "about.html#find-me-on",
+    "href": "about.html#find-me-on",
     "title": "About",
-    "section": "",
-    "text": "Baseball data analyst and Kaggle contributor. I create high-quality MLB datasets and write analysis articles using Python and Statcast data."
-  },
-  {
-    "objectID": "about.html#projects",
-    "href": "about.html#projects",
-    "title": "About",
-    "section": "Projects",
-    "text": "Projects\n\nKaggle Datasets: 3 datasets with 10.0/10 quality score\nOpen Source Contributions: Active contributor to pybaseball and other projects\nData Visualization: MLB player performance analysis using Jupyter notebooks"
+    "section": "Find me on",
+    "text": "Find me on\n\nKaggle datasets and notebooks\nGitHub code\nZenn articles in Japanese\nDEV articles in English"
   },
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "MLB Data Analysis Blog",
+    "title": "Baseball data, ready to use",
     "section": "",
-    "text": "Welcome to my baseball analytics blog! Here you’ll find in-depth analysis of MLB data using Python and Statcast metrics."
-  },
-  {
-    "objectID": "index.html#featured-datasets",
-    "href": "index.html#featured-datasets",
-    "title": "MLB Data Analysis Blog",
-    "section": "Featured Datasets",
-    "text": "Featured Datasets\nAll datasets are available on Kaggle with quality score 10.0/10."
+    "text": "MLB datasets I built from Statcast and Baseball Savant, how each one was made, and how to load it in Python.\nAll datasets on Kaggle\n\n\n\n\n\n\n\n\n\nPythonlibrary\nOpen source · Feb 11, 2026savant-extras: bat tracking for any date rangeA Python library for Baseball Savant’s bat tracking leaderboard by month, half season, or any days you pick.\n\n\n\n\n\n1.44Mpitches\nDataset · Feb 10, 2026MLB Statcast + Bat Tracking (2024–2025)Every regular-season pitch of two seasons, with swing metrics for about 47% of them.\n\n\n\n\n\n4,253pitcher seasons\nDataset · Feb 9, 2026MLB Pitcher Arsenal Evolution (2020–2025)Pitch mix, speed, spin and movement by season, for pitchers with 100 or more pitches.\n\n\n\n\n\n34players\nDataset · Feb 8, 2026Japanese MLB Players Statcast (2015–2025)Every pitch thrown by 25 pitchers and the batted balls of 10 hitters.\n\n\n\n\n\n452batter seasons\nDataset · Feb 8, 2026MLB Bat Tracking (2024–2025)Bat speed, attack angle and swing length for each hitter, by season.\n\n\n\n\nNo matching items"
   },
   {
     "objectID": "posts/dataset2-bat-tracking/index.html",

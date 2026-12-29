@@ -1,1 +1,33 @@
-/* css styles */
+/* The bar on top: white, with a line under it. */
+.navbar { border-bottom: 1px solid #d5dbe1; }
+.navbar-title { font-weight: 700; font-size: 1.05rem; }
+.navbar .nav-link.active { color: #0b5aa6 !important; font-weight: 700; }
+
+/* The list of posts, and About. */
+.home main.content { max-width: 900px; margin: 0 auto; font-size: 1.1rem; line-height: 1.6; color: #17202b; }
+.home #title-block-header { margin-bottom: .6rem; }
+.home h1.title { font-size: clamp(1.75rem, 5vw, 2.6rem); font-weight: 700; line-height: 1.25; }
+.home main a { color: #0b5aa6; }
+.home main p a { font-weight: 700; }
+.home h2 { font-size: 1.3rem; font-weight: 700; border: 0; margin: 1.8rem 0 .6rem; }
+
+ul.posts, ul.places { list-style: none; margin: 0; padding: 0; border-bottom: 1px solid #d5dbe1; }
+ul.posts { margin-top: 1.4rem; }
+ul.posts li, ul.places li { border-top: 1px solid #d5dbe1; margin: 0; }
+ul.posts a { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 28px; padding: 22px 0; color: #17202b; text-decoration: none; }
+ul.posts b { display: block; color: #0b5aa6; }
+ul.posts small { display: block; font-size: 14px; color: #51606e; }
+.figure-of-post { align-self: center; line-height: 1.2; }
+.figure-of-post b { font-size: 34px; font-variant-numeric: tabular-nums; }
+.about-post b { font-size: 21px; line-height: 1.4; }
+.about-post > span { display: block; margin-top: 4px; font-size: 16px; }
+ul.posts a:hover .about-post b { text-decoration: underline; }
+ul.places a { display: flex; justify-content: space-between; align-items: center; gap: 12px; min-height: 52px; font-weight: 700; text-decoration: none; }
+ul.places a:hover { text-decoration: underline; }
+ul.places span { font-weight: 400; font-size: 15px; color: #51606e; }
+@media (max-width: 600px) {
+  ul.posts a { grid-template-columns: 88px minmax(0, 1fr); gap: 14px; padding: 18px 0; }
+  .figure-of-post b { font-size: 24px; }
+  .about-post b { font-size: 18px; }
+  .about-post > span { font-size: 15px; }
+}
