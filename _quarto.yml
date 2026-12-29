@@ -10,15 +10,16 @@ website:
   site-url: "https://yasumorishima.github.io/quarto-blog"
   description: "Baseball analytics and Kaggle datasets"
   navbar:
-    left:
-      - href: index.qmd
-        text: Home
-      - about.qmd
+    background: "#ffffff"
+    foreground: "#17202b"
     right:
-      - icon: github
-        href: https://github.com/yasumorishima
+      - href: index.qmd
+        text: Posts
+      - about.qmd
       - text: Kaggle
         href: https://www.kaggle.com/yasunorim
+      - text: GitHub
+        href: https://github.com/yasumorishima
 
 format:
   html:

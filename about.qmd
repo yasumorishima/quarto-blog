@@ -1,24 +1,22 @@
 ---
 title: "About"
-about:
-  template: jolla
-  links:
-    - icon: github
-      text: GitHub
-      href: https://github.com/yasumorishima
-    - text: Kaggle
-      href: https://www.kaggle.com/yasunorim
-    - text: Zenn
-      href: https://zenn.dev/yasumorishima
-
+toc: false
+body-classes: home
 ---
 
-## About Me
+Baseball data analyst and Kaggle contributor. I create MLB datasets and write analysis articles using Python and Statcast data.
 
-Baseball data analyst and Kaggle contributor. I create high-quality MLB datasets and write analysis articles using Python and Statcast data.
+- **Kaggle datasets** built from MLB Statcast data
+- **Open source**: author of savant-extras, contributor to pybaseball
+- **Data visualization** of MLB player performance
 
-## Projects
+## Find me on
 
-- **Kaggle Datasets**: 3 datasets with 10.0/10 quality score
-- **Open Source Contributions**: Active contributor to pybaseball and other projects
-- **Data Visualization**: MLB player performance analysis using Jupyter notebooks
+```{=html}
+<ul class="places">
+<li><a href="https://www.kaggle.com/yasunorim">Kaggle <span>datasets and notebooks</span></a></li>
+<li><a href="https://github.com/yasumorishima">GitHub <span>code</span></a></li>
+<li><a href="https://zenn.dev/shogaku">Zenn <span>articles in Japanese</span></a></li>
+<li><a href="https://dev.to/yasumorishima">DEV <span>articles in English</span></a></li>
+</ul>
+```

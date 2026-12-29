@@ -4,6 +4,12 @@ author: "Yasunori Morishima"
 date: "2026-02-10"
 categories: [kaggle, baseball, mlb, data-analysis, statcast]
 image: "thumbnail.png"
+# For the list on the front page.
+short-title: "MLB Statcast + Bat Tracking (2024–2025)"
+summary: "Every regular-season pitch of two seasons, with swing metrics for about 47% of them."
+figure: "1.44M"
+figure-unit: "pitches"
+kind: "Dataset"
 ---
 
 I've published a comprehensive MLB Statcast dataset with Bat Tracking metrics for the 2024-2025 seasons on Kaggle.

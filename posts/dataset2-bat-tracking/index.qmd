@@ -4,7 +4,12 @@ description: "Comprehensive bat tracking metrics for MLB batters across 2024 and
 author: "Yasunori Morishima"
 date: "2026-02-08"
 categories: [baseball, mlb, kaggle, dataset, bat-tracking]
-image: "https://storage.googleapis.com/kaggle-datasets-images/6262899/10269697/c7b52e8cd9eff3b2d8cb9c6ea01bde29/dataset-cover.png?t=2026-02-08-23-37-16"
+# For the list on the front page.
+short-title: "MLB Bat Tracking (2024–2025)"
+summary: "Bat speed, attack angle and swing length for each hitter, by season."
+figure: "452"
+figure-unit: "batter seasons"
+kind: "Dataset"
 ---
 
 ## Introduction
